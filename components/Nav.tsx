@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { global } from "@/lib/content";
+import { bookingLinkProps, global, links } from "@/lib/content";
 import { getLenis } from "@/lib/smoothScroll";
 
 export default function Nav() {
@@ -120,6 +120,7 @@ export default function Nav() {
         <div className="nav-actions">
           <a
             href={global.navCta.href}
+            {...bookingLinkProps}
             className="nav-contact"
             onClick={() => setOpen(false)}
           >
@@ -155,7 +156,13 @@ export default function Nav() {
               <span aria-hidden="true">↗</span>
             </a>
           ))}
-          <p className="menu-footer">Brewed in New York. Served everywhere.</p>
+          <p className="menu-footer">
+            Brewed in New York. Served everywhere.
+            <br />
+            <a href={`mailto:${links.email}`} onClick={() => setOpen(false)}>
+              {links.email}
+            </a>
+          </p>
         </div>
       )}
     </header>

@@ -3,11 +3,35 @@
  * Edit this file to change any text on the site. No rebuild logic lives here.
  *
  * [NAV] placeholders still open (section 14 of the content doc):
- *  - domain / email        → using "hello@elxrcreative.com" as placeholder
- *  - calendar link         → using "#book" placeholder
- *  - IG handle / LinkedIn  → placeholders in footer
+ *  - calendar link         → set `links.booking` below; until then "Book a call" scrolls to the contact form
+ *  - LinkedIn              → set `links.linkedin` below; the footer hides it while empty
+ *  - form inbox            → set `links.web3formsKey` below; until then the form opens a pre-filled email
  *  - revenue figure        → using $3M+ (the one attached to "measurable"); swap to $5.5M here if preferred
  */
+
+/**
+ * Every way to reach ELXR, in one place. Change a value here and every
+ * button, link and footer on the site follows.
+ */
+export const links = {
+  email: "pranav@elxrnetwork.com",
+  /** Calendly / Google Calendar booking page. Empty = "Book a call" goes to the contact form. */
+  booking: "", // [NAV: booking link]
+  instagram: "https://www.instagram.com/madewithelxr/", // [NAV: confirm this is the ELXR account]
+  /** Empty = hidden in the footer. */
+  linkedin: "", // [NAV: LinkedIn page URL]
+  /** Free access key from web3forms.com, sent to the email above. Empty = form opens an email draft. */
+  web3formsKey: "", // [NAV: Web3Forms access key]
+};
+
+/** Where every "Book a call" button points. */
+export const bookingHref = links.booking || "#book";
+/** True when "Book a call" leaves the site for a booking page. */
+export const bookingIsExternal = links.booking !== "";
+/** Opens an outside booking page in a new tab; plain in-page jump otherwise. */
+export const bookingLinkProps = bookingIsExternal
+  ? { target: "_blank", rel: "noopener noreferrer" }
+  : {};
 
 export interface Bottle {
   id: string;
@@ -36,13 +60,13 @@ export const global = {
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
-  navCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
+  navCta: { label: "Book a call", href: bookingHref },
   footer: {
     tagline: "Brewed in New York.",
-    email: "hello@elxrcreative.com", // [NAV: domain TBD]
+    email: links.email,
     line: "New York & New Jersey. Working everywhere.",
-    instagram: { label: "Instagram", href: "https://instagram.com/" }, // [NAV: IG handle]
-    linkedin: { label: "LinkedIn", href: "https://linkedin.com/" }, // [NAV: LinkedIn URL]
+    instagram: { label: "Instagram", href: links.instagram },
+    linkedin: { label: "LinkedIn", href: links.linkedin },
     legal: "© 2026 ELXR Creative. All rights reserved.",
   },
 };
@@ -72,7 +96,7 @@ export const hero = {
     caption:
       "Ideas, content, launches and media for brands that can't outspend anyone. Engineered to earn attention, not rent it.",
   },
-  primaryCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
+  primaryCta: { label: "Book a call", href: bookingHref },
   secondaryCta: { label: "See the work", href: "#work" },
   nextCue: "What we do",
 };
@@ -420,9 +444,10 @@ export const contact = {
   eyebrow: "LAST CALL",
   heading: "Thirsty?", // [NAV: recommended option]
   body: "Tell us what's not growing. We'll tell you what we'd pour, and show you the receipts on the call.",
-  primaryCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
-  email: "hello@elxrcreative.com", // [NAV: domain]
-  line: "Based in New York & New Jersey. Working everywhere.",
+  primaryCta: { label: "Book a call", href: bookingHref },
+  email: links.email,
+  line: "New York & New Jersey. Working everywhere.",
+  reply: "Within one business day",
   form: {
     fields: {
       name: "Name",
@@ -431,8 +456,10 @@ export const contact = {
       email: "Email",
     },
     submit: "Pour it out",
+    sending: "Pouring...",
     success: "Received. We'll be in touch within one business day.",
-    error: "Spilled something. Try again.",
+    drafted: "Your email app should open with this ready to send. Nothing opened? Write to us at",
+    error: "Spilled something. Try again, or write to us at",
   },
 };
 

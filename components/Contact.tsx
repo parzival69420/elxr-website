@@ -1,32 +1,66 @@
 "use client";
 
 import { useState } from "react";
-import { contact } from "@/lib/content";
+import { bookingIsExternal, contact, links } from "@/lib/content";
 import CyberSection, { CyberTitle, SpecList } from "./cyber/CyberSection";
 import { GlassWire } from "./cyber/Wireframes";
 import { IconArrow, IconCalendar, IconMail, IconPin } from "./cyber/Icons";
 
+type Status = "idle" | "sending" | "success" | "drafted" | "error";
+
 export default function Contact() {
-  const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
-  >("idle");
+  const [status, setStatus] = useState<Status>("idle");
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "");
+    const brand = String(data.get("brand") ?? "");
+    const email = String(data.get("email") ?? "");
+    const problem = String(data.get("problem") ?? "");
+    // Hidden honeypot: real people never fill it, most bots do.
+    if (data.get("botcheck")) return;
+
     setStatus("sending");
-    try {
-      // [NAV: point this at a real endpoint (Formspree / Resend / API route)
-      //  when the domain and inbox exist. Until then the form falls back to
-      //  a mailto: draft so no enquiry is silently dropped.]
-      const data = new FormData(e.currentTarget);
-      const body = encodeURIComponent(
-        `Name: ${data.get("name")}\nBrand: ${data.get("brand")}\nEmail: ${data.get("email")}\n\nWhat's not growing:\n${data.get("problem")}`,
-      );
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent("New enquiry — ELXR site")}&body=${body}`;
-      setStatus("success");
-    } catch {
-      setStatus("error");
+
+    // With a Web3Forms key the enquiry lands straight in the inbox.
+    if (links.web3formsKey) {
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: links.web3formsKey,
+            subject: `New enquiry from ${name}${brand ? ` (${brand})` : ""}, ELXR site`,
+            from_name: "ELXR website",
+            replyto: email,
+            name,
+            brand,
+            email,
+            message: problem,
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success !== false) {
+          setStatus("success");
+          form.reset();
+        } else {
+          setStatus("error");
+        }
+      } catch {
+        setStatus("error");
+      }
+      return;
     }
+
+    // No key yet: open a pre-filled email and say so honestly,
+    // instead of claiming the message was received.
+    const body = encodeURIComponent(
+      `Name: ${name}\nBrand: ${brand}\nEmail: ${email}\n\nWhat's not growing:\n${problem}`,
+    );
+    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent("New enquiry, ELXR site")}&body=${body}`;
+    setStatus("drafted");
   };
 
   const field = (name: string, label: string, props: Record<string, unknown> = {}) => (
@@ -35,6 +69,8 @@ export default function Contact() {
       <input name={name} {...props} />
     </label>
   );
+
+  const emailLink = <a href={`mailto:${contact.email}`}>{contact.email}</a>;
 
   return (
     <CyberSection
@@ -53,24 +89,36 @@ export default function Contact() {
           <p className="cyber-lead">{contact.body}</p>
           <SpecList
             items={[
-              {
-                icon: <IconMail />,
-                label: "Email",
-                value: <a href={`mailto:${contact.email}`}>{contact.email}</a>,
-              },
-              {
-                icon: <IconCalendar />,
-                label: "Call",
-                value: <a href={contact.primaryCta.href}>{contact.primaryCta.label}</a>,
-              },
+              { icon: <IconMail />, label: "Email", value: emailLink },
+              // Only offer "Book a call" here once it opens a real booking page.
+              // Until then it would just point back at this section.
+              bookingIsExternal
+                ? {
+                    icon: <IconCalendar />,
+                    label: "Call",
+                    value: (
+                      <a href={contact.primaryCta.href} target="_blank" rel="noopener noreferrer">
+                        {contact.primaryCta.label}
+                      </a>
+                    ),
+                  }
+                : { icon: <IconCalendar />, label: "Reply", value: contact.reply },
               { icon: <IconPin />, label: "Based", value: contact.line },
             ]}
           />
         </div>
         <form onSubmit={onSubmit} className="cyber-form">
+          <input
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ display: "none" }}
+          />
           <div className="cyber-form-row">
             {field("name", contact.form.fields.name, { required: true, autoComplete: "name" })}
-            {field("brand", contact.form.fields.brand)}
+            {field("brand", contact.form.fields.brand, { autoComplete: "organization" })}
           </div>
           <label className="cyber-field">
             <span>{contact.form.fields.problem}</span>
@@ -79,7 +127,7 @@ export default function Contact() {
           {field("email", contact.form.fields.email, { type: "email", required: true, autoComplete: "email" })}
           <div className="cyber-actions">
             <button type="submit" disabled={status === "sending"} className="cyber-btn">
-              {contact.form.submit} <IconArrow />
+              {status === "sending" ? contact.form.sending : contact.form.submit} <IconArrow />
             </button>
             <a href={`mailto:${contact.email}`} className="cyber-link">
               Or email us
@@ -87,7 +135,16 @@ export default function Contact() {
           </div>
           <p role="status" aria-live="polite" className="cyber-status">
             {status === "success" && <span className="is-ok">{contact.form.success}</span>}
-            {status === "error" && <span className="is-error">{contact.form.error}</span>}
+            {status === "drafted" && (
+              <span className="is-ok">
+                {contact.form.drafted} {emailLink}.
+              </span>
+            )}
+            {status === "error" && (
+              <span className="is-error">
+                {contact.form.error} {emailLink}.
+              </span>
+            )}
           </p>
         </form>
       </div>

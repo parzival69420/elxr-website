@@ -1,4 +1,4 @@
-import { hero, thesis } from "@/lib/content";
+import { bookingLinkProps, hero, thesis } from "@/lib/content";
 import CyberSection, { CyberTitle } from "./cyber/CyberSection";
 import { FlaskWire } from "./cyber/Wireframes";
 import { IconArrow } from "./cyber/Icons";
@@ -10,7 +10,7 @@ export default function Thesis() {
       <p className="cyber-lead">{thesis.lineOne}</p>
       <p className="cyber-body">{thesis.lineTwo}</p>
       <div className="cyber-actions">
-        <a href={hero.primaryCta.href} className="cyber-btn">
+        <a href={hero.primaryCta.href} {...bookingLinkProps} className="cyber-btn">
           {hero.primaryCta.label} <IconArrow />
         </a>
         <a href={hero.secondaryCta.href} className="cyber-link">

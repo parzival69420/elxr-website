@@ -629,6 +629,12 @@ body {
   color: var(--city-muted);
   font-size: 12px;
 }
+.menu-footer a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--lavender);
+  font-size: 14px;
+}
 section[id]:not(#top),
 #book,
 #work {

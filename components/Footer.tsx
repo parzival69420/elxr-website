@@ -1,4 +1,4 @@
-import { bottles, contact, global } from "@/lib/content";
+import { bookingLinkProps, bottles, contact, global } from "@/lib/content";
 
 export default function Footer() {
   const f = global.footer;
@@ -10,7 +10,7 @@ export default function Footer() {
           <a href={`mailto:${f.email}`} className="footer-email">
             {f.email}
           </a>
-          <a href={contact.primaryCta.href} className="btn-primary">
+          <a href={contact.primaryCta.href} {...bookingLinkProps} className="btn-primary">
             {contact.primaryCta.label}
           </a>
         </div>
@@ -37,12 +37,15 @@ export default function Footer() {
         <div>
           <h2>Follow</h2>
           <ul>
-            <li>
-              <a href={f.instagram.href}>{f.instagram.label}</a>
-            </li>
-            <li>
-              <a href={f.linkedin.href}>{f.linkedin.label}</a>
-            </li>
+            {[f.instagram, f.linkedin]
+              .filter((s) => s.href)
+              .map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
           </ul>
           <p className="footer-line">{f.line}</p>
         </div>

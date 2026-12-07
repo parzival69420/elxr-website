@@ -13,7 +13,7 @@ import {
 } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
-import { hero } from "@/lib/content";
+import { bookingLinkProps, hero } from "@/lib/content";
 import {
   BLUEPRINT_DRAWN_EVENT,
   cityJourney,
@@ -215,6 +215,7 @@ export default function Hero() {
           <div className="hero-ctas">
             <a
               href={hero.primaryCta.href}
+              {...bookingLinkProps}
               className="btn-primary"
               tabIndex={stage === 2 ? 0 : -1}
             >

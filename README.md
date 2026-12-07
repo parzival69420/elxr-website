@@ -48,13 +48,14 @@ The services use three original binary glTF 2.0 models in `public/models`, with 
 
 ## Still open ([NAV] items from the content doc)
 
-1. Domain + email — placeholder `hello@elxrcreative.com` in `lib/content.ts`
-2. Calendar link — every "Book a call" points at `#book` (the contact section)
-3. Logo SVG — nav/footer show an ELXR wordmark placeholder
-4. IG handle and LinkedIn URL — footer placeholders
-5. Revenue figure — `$3M+` used (the "measurable" one); swap in `content.ts`
-6. Contact form backend — currently opens a pre-filled mailto: draft; point it at Formspree/Resend/an API route in `components/Contact.tsx`
-7. Re-verify the AI search stats in Bottle 5 the week the site publishes
+All contact details live in the `links` object at the top of `lib/content.ts`.
+
+1. Calendar link: set `links.booking`. Until then every "Book a call" scrolls to the contact form.
+2. Contact form inbox: set `links.web3formsKey` (free key from web3forms.com, mailed to `links.email`). Until then the form opens a pre-filled email and says so.
+3. LinkedIn: set `links.linkedin`. The footer hides it while empty.
+4. Logo SVG: nav/footer show an ELXR wordmark placeholder
+5. Revenue figure: `$3M+` used (the "measurable" one); swap in `content.ts`
+6. Re-verify the AI search stats in Bottle 5 the week the site publishes
 
 ## Deploy
 
