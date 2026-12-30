@@ -3,7 +3,6 @@
  * Edit this file to change any text on the site. No rebuild logic lives here.
  *
  * [NAV] placeholders still open (section 14 of the content doc):
- *  - domain / email        → using "hello@elxrcreative.com" as placeholder
  *  - calendar link         → using "#book" placeholder
  *  - IG handle / LinkedIn  → placeholders in footer
  *  - revenue figure        → using $3M+ (the one attached to "measurable"); swap to $5.5M here if preferred
@@ -39,7 +38,7 @@ export const global = {
   navCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
   footer: {
     tagline: "Brewed in New York.",
-    email: "hello@elxrcreative.com", // [NAV: domain TBD]
+    email: "pranav@elxrnetwork.com",
     line: "New York & New Jersey. Working everywhere.",
     instagram: { label: "Instagram", href: "https://instagram.com/" }, // [NAV: IG handle]
     linkedin: { label: "LinkedIn", href: "https://linkedin.com/" }, // [NAV: LinkedIn URL]
@@ -421,7 +420,7 @@ export const contact = {
   heading: "Thirsty?", // [NAV: recommended option]
   body: "Tell us what's not growing. We'll tell you what we'd pour, and show you the receipts on the call.",
   primaryCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
-  email: "hello@elxrcreative.com", // [NAV: domain]
+  email: "pranav@elxrnetwork.com",
   line: "Based in New York & New Jersey. Working everywhere.",
   form: {
     fields: {
