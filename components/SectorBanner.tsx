@@ -27,7 +27,7 @@ function Run({ hidden, variant }: { hidden?: boolean; variant: "solid" | "outlin
  */
 export default function SectorBanner() {
   return (
-    <div className="sector-banner" role="region" aria-label="Sectors served">
+    <div className="sector-banner" role="region" aria-label="Studio capabilities">
       <div className="sector-band is-solid">
         <div className="sector-track">
           <Run variant="solid" />

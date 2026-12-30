@@ -207,7 +207,7 @@ export default function BottleScenes() {
           </div>
 
           {bottles.map((b, i) => {
-            const proof = b.proof[0]?.stat ?? b.bodyCopy?.[0] ?? b.oneLiner;
+
             const special = b.id === "ai-visibility";
             return (
               <article
@@ -235,8 +235,8 @@ export default function BottleScenes() {
                   </ul>
                 </div>
                 <div className="theme-tile menu-tile-right">
-                  <h4>{b.proof.length ? "The proof" : "Why now"}</h4>
-                  <p>{proof}</p>
+                  <h4>What you get</h4>
+                  <p>{b.deliverable}</p>
                   <a
                     href={`#detail-${b.id}`}
                     className="round-link"

@@ -42,16 +42,10 @@ export default function ServiceDetails() {
                   {b.cta.label.replace(/\s*→\s*$/, "")} <IconArrow />
                 </a>
               </div>
-              {b.proof.length > 0 && (
-                <div className="cyber-proof">
-                  {b.proof.map((p, i) => (
-                    <blockquote key={i}>
-                      <p>{p.body}</p>
-                      <p className="cyber-proof-stat">{p.stat}</p>
-                    </blockquote>
-                  ))}
-                </div>
-              )}
+              <div className="cyber-proof">
+                <p className="cyber-proof-stat">What you get</p>
+                <p>{b.deliverable}</p>
+              </div>
             </div>
           </details>
         ))}

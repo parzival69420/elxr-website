@@ -1,74 +1,37 @@
-import { bottles, work } from "@/lib/content";
+import { processSteps } from "@/lib/content";
 import { bottleColors } from "@/lib/bottles";
 import WorkVial from "@/components/WorkVial";
 
-/** Selected work: flagship cases, each figure shown with its constraint and mechanism. */
-export default function Work() {
+export default function Process() {
   return (
-    <section id="work" className="work-section cyber-work relative z-10" aria-labelledby="work-title">
+    <section id="process" className="work-section cyber-work relative z-10" aria-labelledby="process-title">
       <div className="cyber-grid">
-      <p className="cyber-label" aria-hidden="true">
-        Selected work
-      </p>
-      <div className="cyber-work-content">
-      <header className="work-heading">
-        <h2 id="work-title" className="cyber-title">{work.heading}</h2>
-        <p>{work.subline}</p>
-      </header>
-
-      <ol className="work-list">
-        {work.cases.map((c, i) => {
-          const index = bottles.findIndex((b) => b.id === c.service);
-          const bottle = bottles[index];
-          return (
-            <li
-              key={c.title}
-              className="work-case"
-              style={{ "--case-color": bottleColors[index] } as React.CSSProperties}
-            >
-              <WorkVial
-                index={i}
-                figure={c.figure}
-                label={c.figureLabel}
-                fallback={bottleColors[index]}
-              />
-              <div className="work-body">
-                <p className="work-meta">
-                  {c.sector}
-                  {bottle && (
-                    <a href={`#detail-${bottle.id}`}>{bottle.name}</a>
-                  )}
-                </p>
-                <h3>{c.title}</h3>
-                <dl>
-                  <div>
-                    <dt>The constraint</dt>
-                    <dd>{c.constraint}</dd>
-                  </div>
-                  <div>
-                    <dt>What we did</dt>
-                    <dd>{c.mechanism}</dd>
-                  </div>
-                  <div>
-                    <dt>What it did</dt>
-                    <dd className="work-outcome">
-                      <span className="sr-only">
-                        {c.figure} {c.figureLabel}.{" "}
-                      </span>
-                      {c.outcome}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      <a href={work.cta.href} className="cyber-link work-cta">
-        {work.cta.label}
-      </a>
-      </div>
+        <p className="cyber-label" aria-hidden="true">Process</p>
+        <div className="cyber-work-content">
+          <header className="work-heading">
+            <h2 id="process-title" className="cyber-title">From brief to final cut.</h2>
+            <p>Here’s how a typical film project comes together at ELXR.</p>
+          </header>
+          <ol className="work-list">
+            {processSteps.map((step, i) => (
+              <li key={step.stage} className="work-case"
+                style={{ "--case-color": bottleColors[i] } as React.CSSProperties}>
+                <WorkVial index={i} figure={String(i + 1).padStart(2, "0")}
+                  label={step.stage} fallback={bottleColors[i]} />
+                <div className="work-body">
+                  <p className="work-meta">{step.stage}</p>
+                  <h3>{step.title}</h3>
+                  <dl>
+                    <div><dt>Question</dt><dd>{step.question}</dd></div>
+                    <div><dt>Approach</dt><dd>{step.action}</dd></div>
+                    <div><dt>Delivery</dt><dd className="work-outcome">{step.output}</dd></div>
+                  </dl>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a href="#contact" className="cyber-link work-cta">Tell me about your project</a>
+        </div>
       </div>
     </section>
   );

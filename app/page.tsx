@@ -6,7 +6,7 @@ import Thesis from "@/components/Thesis";
 import Strips from "@/components/Strips";
 import BottleScenes from "@/components/BottleScenes";
 import ServiceDetails from "@/components/ServiceDetails";
-import Work from "@/components/Work";
+import Process from "@/components/Work";
 import Manifesto from "@/components/Manifesto";
 import About from "@/components/About";
 import FAQ from "@/components/FAQ";
@@ -35,7 +35,7 @@ export default function Home() {
       <Strips />
       <BottleScenes />
       <ServiceDetails />
-      <Work />
+      <Process />
       <Manifesto />
       <About />
       <FAQ />
