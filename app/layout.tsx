@@ -3,6 +3,7 @@ import { meta } from "@/lib/content";
 import "./globals.css";
 import "./theme.css";
 import "./cyber.css";
+import "./after-hours.css";
 
 
 export const metadata: Metadata = {

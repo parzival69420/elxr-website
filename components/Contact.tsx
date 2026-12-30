@@ -73,14 +73,6 @@ export default function Contact() {
         </div>
         <form method="post" id="book" style={{scrollMarginTop:100}} onChange={()=>setStatus("idle")} onSubmit={onSubmit} className="cyber-form">
           <input type="hidden" name="website" defaultValue="" />
-          <p>Can’t find a slot? Suggest another time in New York. We’ll confirm by email.</p>
-          <div className="cyber-form-row">
-            {field("date", "Preferred date (optional)", {type:"date", min:today, onFocus:updateDate})}
-            {field("time", "Time (Eastern)", {type:"time", onChange:(e: React.ChangeEvent<HTMLInputElement>)=>{
-              const date = e.target.form?.elements.namedItem("date") as HTMLInputElement;
-              date.required = !!e.target.value;
-            }})}
-          </div>
           <div className="cyber-form-row">
             {field("name", contact.form.fields.name, { required: true, autoComplete: "name" })}
             {field("brand", contact.form.fields.brand)}
@@ -90,6 +82,14 @@ export default function Contact() {
             <textarea name="problem" maxLength={700} rows={4} required />
           </label>
           {field("email", contact.form.fields.email, { type: "email", required: true, autoComplete: "email" })}
+          <p>Prefer a call? Suggest a time below and we’ll confirm by email.</p>
+          <div className="cyber-form-row">
+            {field("date", "Preferred date (optional)", {type:"date", min:today, onFocus:updateDate})}
+            {field("time", "Time (Eastern, optional)", {type:"time", onChange:(e: React.ChangeEvent<HTMLInputElement>)=>{
+              const date = e.target.form?.elements.namedItem("date") as HTMLInputElement;
+              date.required = !!e.target.value;
+            }})}
+          </div>
           <small>We’ll use your details to respond to your inquiry. Please leave out sensitive information.</small>
           <div className="cyber-actions">
             <button type="submit" disabled={status === "sending"} className="cyber-btn">

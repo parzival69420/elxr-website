@@ -15,6 +15,7 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { useBottle } from "./useBottle";
+import { bottleColors } from "@/lib/bottles";
 import { bottleJourney, SCENE_COUNT } from "./journey";
 
 type Pose = {
@@ -87,21 +88,27 @@ function ScrollBottle({
 }) {
   const { model, shells, cap, capY, materials, fluid } = useBottle(index);
   const root = useRef<THREE.Group>(null);
+  const sway = useRef(0);
   const previousAngle = useRef(0);
-  useFrame(({ clock }, delta) => {
+  useFrame(({ clock, size }, delta) => {
     const group = root.current;
     if (!group) return;
     let e = bottleJourney.g - index - 0.5;
     // Reduced motion: each bottle simply appears at rest for its own scene.
-    if (reduced) e = Math.abs(e) < 0.5 ? 0 : 2;
+    if (reduced) e = Math.floor(bottleJourney.g) === index ? 0 : 2;
     group.visible = Math.abs(e) < 1;
     if (!group.visible) return;
     const pose = poseFor(index, e);
     // Phones see a taller slice of the scene, so bottles travel further to enter and leave unseen.
     const reach = mobile ? 1.8 : 1;
-    group.position.set(pose.x * reach, pose.y * reach, pose.z);
+    const frame = Math.min(1, Math.max(.65, (size.height-90)/680), mobile ? 1 : size.width/size.height * 1.04);
+    group.position.set(pose.x * reach, pose.y * reach + (mobile ? 0 : .6)*(1-frame), pose.z);
+    sway.current=THREE.MathUtils.damp(sway.current,reduced ? 0 : bottleJourney.tilt,4,delta);
+    pose.rotY+=sway.current;
+    pose.rotZ+=sway.current*.18;
     group.rotation.set(0, pose.rotY, pose.rotZ);
-    group.scale.setScalar(pose.scale);
+    // Keep the base at the same height as the bottle shrinks on short screens.
+    group.scale.setScalar(pose.scale * frame);
     const speed = (pose.rotY - previousAngle.current) / Math.max(delta, 0.001);
     previousAngle.current = pose.rotY;
     fluid.tilt.value = THREE.MathUtils.damp(
@@ -135,9 +142,9 @@ function ScrollBottle({
             thickness={0.12}
             ior={1.46}
             roughness={0.012}
-            chromaticAberration={0.012}
+            chromaticAberration={0.006}
             anisotropicBlur={0.02}
-            distortion={0.015}
+            distortion={0.009}
             distortionScale={0.35}
             temporalDistortion={0}
             color="#f4fbff"
@@ -157,6 +164,19 @@ function ScrollBottle({
 }
 
 /** Glass refracts what's behind it: render the scene without the shells into a buffer first. */
+function RimLight() {
+  const source=useRef<THREE.PointLight>(null);
+  const colors=useMemo(()=>bottleColors.map(color=>new THREE.Color(color)),[]);
+  useFrame(({clock},delta)=>{
+    const lamp=source.current;
+    if(!lamp)return;
+    const index=THREE.MathUtils.clamp(Math.floor(bottleJourney.g),0,colors.length-1);
+    lamp.color.lerp(colors[index],1-Math.exp(-5*delta));
+    lamp.position.x=2.3+Math.sin(clock.elapsedTime*.76)*.6+bottleJourney.tilt;
+  });
+  return <pointLight ref={source} intensity={19} position={[2.3,3,-1.6]} />;
+}
+
 function Bottles({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
   const { gl, scene, camera, size } = useThree();
   // Refraction buffer at display resolution, so what's seen through the glass stays crisp.
@@ -173,9 +193,9 @@ function Bottles({ reduced, mobile }: { reduced: boolean; mobile: boolean }) {
     canvas.width = 2;
     canvas.height = 1;
     const ctx = canvas.getContext("2d")!;
-    ctx.fillStyle = mobile ? "#0d0d10" : "#000000";
+    ctx.fillStyle = "#171a33";
     ctx.fillRect(0, 0, 1, 1);
-    ctx.fillStyle = "#0d0d10";
+    ctx.fillStyle = "#251d3a";
     ctx.fillRect(1, 0, 1, 1);
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -231,7 +251,7 @@ function Effects({ onReady }: { onReady: () => void }) {
     });
     const c = new EffectComposer(gl, target);
     c.addPass(new RenderPass(scene, camera));
-    c.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.3, 0.45, 1.3));
+    c.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.21, 0.33, 1.42));
     c.addPass(new OutputPass());
     return c;
   }, [gl, scene, camera]);
@@ -331,8 +351,9 @@ export default function BottleScenesCanvas({
         gl.domElement.style.pointerEvents = "none";
       }}
     >
-      <ambientLight intensity={0.2} />
-      <directionalLight position={[3, 6, 4]} intensity={1.8} color="#f2f7ff" />
+      <ambientLight intensity={0.34} />
+      {!reduced && <RimLight />}
+      <directionalLight position={[3, 6, 4]} intensity={2.3} color="#fff8f1" />
       <directionalLight position={[-4, 3, -2]} intensity={1.4} color="#67caff" />
       <spotLight position={[0, 7, 2.5]} angle={0.45} penumbra={0.9} intensity={40} color="#ffffff" />
       {/* A product studio: tall strip softboxes either side give the metal its long, crisp highlights. */}
@@ -341,7 +362,7 @@ export default function BottleScenesCanvas({
         <Lightformer form="rect" intensity={4} position={[0, 7, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[10, 4, 1]} />
         <Lightformer form="rect" intensity={9} position={[-3.2, 2, 2.4]} rotation={[0, 0.9, 0]} scale={[0.35, 9, 1]} color="#ffffff" />
         <Lightformer form="rect" intensity={9} position={[3.2, 2, 2.4]} rotation={[0, -0.9, 0]} scale={[0.35, 9, 1]} color="#ffffff" />
-        <Lightformer form="rect" intensity={4} position={[-2, 2.5, -3]} rotation={[0, 2.6, 0]} scale={[0.6, 7, 1]} color="#b9ddeb" />
+        <Lightformer form="rect" intensity={7} position={[-2, 2.5, -3]} rotation={[0, 2.6, 0]} scale={[0.6, 7, 1]} color="#b9ddeb" />
         <Lightformer form="rect" intensity={4} position={[2.4, 2.5, -3]} rotation={[0, -2.6, 0]} scale={[0.6, 7, 1]} color="#ffe2c4" />
         <Lightformer form="ring" intensity={3} position={[0, 2.2, 5]} scale={1.6} color="#ffffff" />
         <Lightformer form="rect" intensity={1.2} position={[0, -2, 3]} rotation={[-Math.PI / 3, 0, 0]} scale={[8, 2, 1]} color="#8fa2c4" />

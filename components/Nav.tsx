@@ -12,7 +12,7 @@ export default function Nav() {
     const update = () => {
       const hero = document.getElementById("top");
       setPastHero(
-        !!hero && hero.getBoundingClientRect().bottom < window.innerHeight,
+        !!hero && window.scrollY > 40,
       );
     };
     window.addEventListener("scroll", update, { passive: true });
@@ -26,6 +26,7 @@ export default function Nav() {
   const reduced = useReducedMotion();
   useEffect(() => {
     const sections = global.navLinks
+      .filter(link => link.href.startsWith("#"))
       .map((link) => document.getElementById(link.href.slice(1)))
       .filter((section): section is HTMLElement => !!section);
     const observer = new IntersectionObserver(

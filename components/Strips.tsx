@@ -4,7 +4,7 @@ import SectorBanner from "@/components/SectorBanner";
 
 export default function Strips() {
   return (
-    <section className="relative z-10 space-y-16 py-12">
+    <section className="studio-strips relative z-10 space-y-16 py-12">
       {/* sectors: two crossing banners, looping */}
       <SectorBanner />
 

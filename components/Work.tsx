@@ -9,8 +9,8 @@ export default function Process() {
         <p className="cyber-label" aria-hidden="true">Process</p>
         <div className="cyber-work-content">
           <header className="work-heading">
-            <h2 id="process-title" className="cyber-title">From brief to final cut.</h2>
-            <p>Here’s how a typical film project comes together at ELXR.</p>
+            <h2 id="process-title" className="cyber-title">The making of a good idea.</h2>
+            <p>You’ll know what it costs before we start and what happens next at every step.</p>
           </header>
           <ol className="work-list">
             {processSteps.map((step, i) => (
@@ -30,7 +30,7 @@ export default function Process() {
               </li>
             ))}
           </ol>
-          <a href="#contact" className="cyber-link work-cta">Tell me about your project</a>
+          <a href="#contact" className="cyber-link work-cta">Tell us about your project</a>
         </div>
       </div>
     </section>

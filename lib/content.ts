@@ -11,14 +11,15 @@ export interface Bottle {
 }
 
 export const meta = {
-  title: "ELXR Creative | Founder-led creative studio in New York & New Jersey",
-  description: "Work directly with Pranav Prakash on brand strategy, campaign ideas, films and social content. ELXR is an independent creative studio serving New York and New Jersey.",
-  ogDescription: "A founder-led creative studio for campaigns, films and brand design in New York and New Jersey.",
+  title: "ELXR Creative | Advertising & Marketing in New York and New Jersey",
+  description: "Make them ask for you by name. ELXR builds brands, makes ads and helps businesses get found in New York, New Jersey and beyond.",
+  ogDescription: "Advertising, social content and websites for businesses with a name to make.",
 };
 
 export const global = {
   navLinks: [
     { label: "Services", href: "#services" },
+    { label: "Work", href: "/work" },
     { label: "Process", href: "#process" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
@@ -46,33 +47,23 @@ export const loader = {
 };
 
 export const hero = {
-  headline: "The ELXR for marketing growth.", // [NAV: recommended option, alternates in content doc §4]
-  subline: "A founder-led creative studio in New York and New Jersey.",
-  headlineLead: "The ELXR for",
-  headlineEmphasis: "marketing growth.",
-  eyebrow: "INDEPENDENT CREATIVE STUDIO",
-  scrollCue: "Scroll into the city",
-  intro: {
-    kicker: "Founder-led creative studio",
-    title: "Brewed in New York.",
-    caption: "Brand strategy, campaigns and film by ELXR Creative.",
-  },
-  primaryCta: { label: "Book a call", href: "https://cal.com/elxrnetwork/15min" },
-  secondaryCta: { label: "Meet Pranav", href: "#about" },
-  nextCue: "What we do",
+  headline: "Make them ask for you by name.",
+  primaryCta: { label: "Work with us", href: "#contact" },
+  secondaryCta: { label: "See our work", href: "/work" },
+  nextCue: "Explore",
 };
 
 export const thesis = {
-  lineOne: "I’m Pranav Prakash, the strategist and filmmaker behind ELXR.",
-  emphasis: "Work directly with the founder.",
-  lineTwo: "Bring me a product you’re launching, a space you want people to visit or a story you want to tell. I’ll help shape the idea, direct the shoot and see the edit through.",
+  emphasis: "You know what makes you good.",
+  lineOne: "Let’s make sure your next customer does, too.",
+  lineTwo: "Ask a regular why they come back. Chances are, there’s an ad in the answer. At ELXR, we turn that insight into everything from a 15-second spot to a new website.",
 };
 
 export const strips = {
   categories: ["Art direction", "Campaign ideas", "Brand strategy", "Film production", "Photography", "Social content", "Editing", "Web design"],
-  credentials: ["Independent studio", "New York & New Jersey", "Available for projects and retainers"],
+  credentials: ["Advertising & design", "New York & New Jersey", "One-time projects & monthly plans"],
   numbers: [
-    { tag: "Creative lead", value: "01", caption: "founder leading your project" },
+    { tag: "Focus", value: "01", caption: "clear goal for every brief" },
     { tag: "Location", value: "02", caption: "home markets, New York and New Jersey" },
     { tag: "Process", value: "04", caption: "steps from brief to delivery" },
     { tag: "Services", value: "06", caption: "services to choose from" },
@@ -94,87 +85,86 @@ export const servicesIntro = {
   details: "Explore the service",
   inside: "What’s inside",
   index: "THE FORMULA INDEX",
-  indexCue: "Six specialisms. One creative chemistry.",
+  indexCue: "Open any service to see what’s included and what you’ll take home.",
 };
 
 export const bottles: Bottle[] = [
   {
     id: "attention-engineering",
     name: "Creative Strategy & Campaigns",
-    tagline: "A campaign built around one clear idea.",
+    tagline: "Give people something to repeat.",
     liquidColor: "#7038E0",
-    oneLiner: "We start with what your audience cares about and develop a concept that can carry across print, film and social.",
+    oneLiner: "We find the reason people choose you and build a campaign around it, from the first headline to the last frame.",
     deliverable: "A creative brief, campaign concept and channel plan.",
     whatsInside: [
-      "Big-idea development",
+      "Creative direction",
       "Campaign concepts and scripts",
-      "Earned-media stunts",
+      "Publicity stunts",
       "Interactive and AR activations",
       "Launch creative",
     ],
-    cta: { label: "Mix this into your brand →", href: "#contact" },
+    cta: { label: "Start a project →", href: "#contact" },
   },
   {
     id: "content-engine",
     name: "Social Media & Content Production",
-    tagline: "A shoot built around your calendar.",
+    tagline: "Give them a reason to stop scrolling.",
     liquidColor: "#B43FD6",
-    oneLiner: "I plan, script, shoot and edit short films and stills around your products, people and upcoming dates.",
+    oneLiner: "We plan, shoot and edit a month of posts around the products, people and dates that matter to your business.",
     deliverable: "A content calendar, edited reels and stills for your feed.",
     whatsInside: [
-      "Monthly content systems",
+      "Monthly content planning",
       "Host-led and creator-led video",
       "Shooting and editing, studio to iPhone",
       "Influencer collaborations",
       "Community management",
       "Live reporting dashboards",
     ],
-    cta: { label: "Mix this into your brand →", href: "#contact" },
+    cta: { label: "Start a project →", href: "#contact" },
   },
   {
     id: "launch-moments",
     name: "Product Launches & Events",
-    tagline: "From the first invite to the recap.",
+    tagline: "Give opening night an encore.",
     liquidColor: "#F3DFA2",
-    oneLiner: "Plan the reveal, capture the event and give people who missed it a reason to come next time.",
+    oneLiner: "We plan the reveal, film the big moments and cut them into clips that keep the launch going after the lights come up.",
     deliverable: "A launch plan, event coverage and a highlight edit.",
     whatsInside: [
       "Launch strategy",
       "Event shot lists",
       "On-site filming and editing",
       "Influencer and VIP moments",
-      "Post-event momentum plans",
+      "Follow-up content",
     ],
-    cta: { label: "Mix this into your brand →", href: "#contact" },
+    cta: { label: "Start a project →", href: "#contact" },
   },
   {
     id: "paid-amplification",
     name: "Paid Social & Google Ads",
-    tagline: "Know what your budget is testing.",
+    tagline: "Know what a new customer costs.",
     liquidColor: "#E8C766",
-    oneLiner: "We agree on a measurable action, test different creative approaches and review where to spend next.",
+    oneLiner: "Tell us what counts as a win. We’ll test different ads and show you the cost per call, booking or sale.",
     deliverable: "A media plan, ad variations and a performance report.",
     whatsInside: [
       "Meta and Google campaign builds",
-      "Full-funnel strategy",
+      "Audience and budget planning",
       "Creative testing",
       "Conversion tracking and dashboards",
-      "Budget planning",
     ],
-    cta: { label: "Mix this into your brand →", href: "#contact" },
+    cta: { label: "Start a project →", href: "#contact" },
   },
   {
     id: "ai-visibility",
     name: "AI Search & Brand Discoverability",
-    tagline: "How does your brand show up?",
+    tagline: "What does AI tell people about you?",
     liquidColor: "#A78BFA",
-    oneLiner: "I compare how search tools describe your business with what you actually offer.",
+    oneLiner: "We ask the questions your customers ask, check what search engines and AI tools say, and flag gaps and errors.",
     deliverable: "A visibility audit and a prioritized list of website and listing fixes.",
     whatsInside: [
       "AI visibility audit",
-      "Entity and structured-data fixes",
-      "Authority content strategy",
-      "Reviews and listings engine",
+      "Website data corrections",
+      "Answers to customer questions",
+      "Review and directory management",
       "Monthly AI-answer tracking",
     ],
     cta: { label: "Get your free AI visibility check →", href: "#contact" },
@@ -182,9 +172,9 @@ export const bottles: Bottle[] = [
   {
     id: "brand-identity",
     name: "Branding & Web Design",
-    tagline: "One identity across every touchpoint.",
+    tagline: "Look like yourself. Everywhere.",
     liquidColor: "#4C1D95",
-    oneLiner: "I develop the visual identity, language and website around what your business does best.",
+    oneLiner: "We give your business a recognizable look and voice, from the logo on the door to the checkout on a phone.",
     deliverable: "A brand guide, visual assets and responsive page designs.",
     whatsInside: [
       "Positioning and messaging",
@@ -194,55 +184,55 @@ export const bottles: Bottle[] = [
       "Copy systems",
       "Launch sites",
     ],
-    cta: { label: "Mix this into your brand →", href: "#contact" },
+    cta: { label: "Start a project →", href: "#contact" },
   },
 ];
 
 export const processSteps = [
-  { stage: "Brief", title: "What should people do next?",
-    question: "Book a table, visit a store or try a new product?",
-    action: "We talk through your audience, budget and deadline.",
-    output: "A written brief, project scope and quote." },
-  { stage: "Direction", title: "Find the idea.",
-    question: "What would make someone stop and look?",
-    action: "I sketch out the story, pull visual references and plan each shot with you.",
-    output: "A concept, shot list and production schedule for approval." },
-  { stage: "Production", title: "Make the work.",
-    question: "Where will people see it?",
-    action: "I direct the shoot with the final placements in mind, from a vertical reel to a wide website banner.",
-    output: "A first cut or design review with room for your feedback." },
-  { stage: "Delivery", title: "Get ready to publish.",
-    question: "What does your team need to go live?",
-    action: "I apply the agreed revisions and prepare each file for its channel.",
-    output: "Approved assets in the agreed formats, with publishing notes." },
+  { stage: "Brief", title: "Start at the finish.",
+    question: "What do you want people to do?",
+    action: "We agree on the audience, the goal and how much you want to spend.",
+    output: "A written brief, a quote and a deadline." },
+  { stage: "Direction", title: "Pick the idea.",
+    question: "What will people remember tomorrow?",
+    action: "We put the idea on paper with sample copy and visuals so you can see where it’s going.",
+    output: "A concept and production plan for your approval." },
+  { stage: "Production", title: "Bring it to life.",
+    question: "How will it look out in the world?",
+    action: "We write, design, shoot or build for the places your customers will actually see the work.",
+    output: "A first cut, design or working preview to review." },
+  { stage: "Delivery", title: "Ready when you are.",
+    question: "What do you need to go live?",
+    action: "We make the agreed changes and check each version in its final format.",
+    output: "Approved files and instructions for publishing them." },
 ];
 
 export const manifesto = {
-  headline: "BREWED IN NEW YORK.",
-  subline: "From the first conversation to the final frame, you work with Pranav.",
+  headline: "Brewed in New York.",
+  subline: "In a city where people won’t wait for the light to change, an ad has to earn every second.",
 };
 
 export const about = {
-  eyebrow: "THE FOUNDER",
-  heading: "Meet Pranav.",
+  eyebrow: "The founder",
+  heading: "Meet Pranav Prakash.",
   paragraphs: [
-    "I’m Pranav “Nav” Prakash, a creative strategist, filmmaker and founder of ELXR Creative.",
-    "Before starting ELXR, I worked on creative teams at Schbang and Dentsu Creative. My role included campaign strategy, copywriting and production across entertainment, healthcare and financial services.",
-    "At ELXR, I start by asking what you want people to notice. For a restaurant, that might be the way the kitchen comes alive before service. For a product, it might be a detail you only see up close.",
+    "Pranav Prakash is an award-winning creative and the founder of ELXR.",
+    "At Schbang and Dentsu Creative, he wrote copy and helped shape campaigns across entertainment, healthcare and finance. He shares that recognition with the teams behind the work.",
+    "He started ELXR to bring the thinking behind a national campaign to the businesses you pass on your way home.",
     "Based in New York and New Jersey.",
   ],
   founder: {
-    name: 'Pranav "Nav" Prakash',
+    name: 'Pranav Prakash',
     role: "Founder",
     initials: "NP",
     photo: null as string | null,
     coordinates: "40.71°N",
     based: ["New York", "New Jersey"],
-    bio: "Pranav Prakash leads strategy, creative direction and production at ELXR.",
+    bio: "Pranav Prakash leads creative direction at ELXR.",
     title: ["Studio", "Founder"],
     tenureLabel: "Based in",
     tenure: "NY/NJ",
-    method: "Your direct contact from brief to delivery.",
+    method: "Strategy and creative direction.",
   },
 };
 
@@ -250,29 +240,29 @@ export const faq = {
   heading: "Questions, answered.",
   items: [
     { q: "What does ELXR mean?", a: "It’s pronounced elixir. Each bottle on this site represents a different way the studio can help." },
-    { q: "Who will I work with?", a: "You’ll work directly with me, Pranav. If your shoot needs extra crew or a specialist, we’ll discuss their role and cost before booking." },
+    { q: "Who will I work with?", a: "We’ll name your point of contact in the proposal. If the project needs a specialist or extra crew, you’ll see their role and cost before you commit." },
     { q: "Can I book a single shoot?", a: "Yes. You can book a one-off shoot, a launch campaign or a monthly content plan." },
-    { q: "How much does a project cost?", a: "Tell me what you need, where it will run and when it’s due. I’ll send a quote covering deliverables, timing and revisions before work begins." },
-    { q: "Do you work outside New York and New Jersey?", a: "Strategy, design and editing can happen remotely. For shoots elsewhere, send the location and dates so I can check availability and travel costs." },
+    { q: "How much does a project cost?", a: "Tell us what you need, where it will run and when it’s due. We’ll send a quote covering deliverables, timing and revisions before work begins." },
+    { q: "Do you work outside New York and New Jersey?", a: "Strategy, design and editing can happen remotely. For shoots elsewhere, send the location and dates so we can check availability and travel costs." },
   ],
 };
 
 export const contact = {
   eyebrow: "LAST CALL",
   heading: "Let’s talk.", // [NAV: recommended option]
-  body: "Tell me about your project, your timeline and what you’d like to make. I’ll get back to you personally.",
+  body: "What would you like more people to do? Book a table, try a product, walk through the door? Tell us what you have in mind.",
   primaryCta: { label: "Book a call", href: "https://cal.com/elxrnetwork/15min" },
   email: "pranav@elxrnetwork.com",
   line: "New York & New Jersey. Working everywhere.",
   form: {
     fields: {
       name: "Name",
-      brand: "Brand",
-      problem: "What would you like to make?",
+      brand: "Business (optional)",
+      problem: "Tell us about your project",
       email: "Email",
     },
     submit: "Send inquiry",
-    success: "Inquiry received. Any requested call time still needs confirmation by email.",
+    success: "Thanks. We’ve got your message. If you suggested a call time, we’ll confirm it by email.",
     error: "We couldn’t confirm receipt. Please try again or email us directly.",
   },
 };

@@ -51,7 +51,7 @@ export default function FounderBadge() {
               ))}
             </p>
             <p className="founder-pass-wordmark" aria-hidden="true">
-              ELXR
+              <img src="/elxr.svg" width="97" height="27" alt="" />
             </p>
           </div>
           <div className="founder-pass-tiles">

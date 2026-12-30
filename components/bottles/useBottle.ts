@@ -1,5 +1,6 @@
 "use client";
 
+import { drawMark } from "@/lib/drawMark";
 import { useEffect, useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -30,8 +31,7 @@ function labelTexture(index: number) {
   ctx.font = "500 24px Satoshi, Arial";
   ctx.fillText(`FORMULA 0${index + 1}`, 256, 123);
   ctx.fillStyle = "#f3f8fa";
-  ctx.font = "900 118px Satoshi, Arial";
-  ctx.fillText("ELXR", 250, 315);
+  drawMark(ctx,256,266,372,bottleColors[index]);
   ctx.fillStyle = "#8da0ad";
   ctx.font = "400 22px Satoshi, Arial";
   ctx.fillText("CREATIVE CHEMISTRY", 256, 385);

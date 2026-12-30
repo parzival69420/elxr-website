@@ -1,7 +1,7 @@
 import { bottles, servicesIntro } from "@/lib/content";
 import CyberSection, { CyberTitle, SpecList } from "./cyber/CyberSection";
 import { RackWire } from "./cyber/Wireframes";
-import { IconArrow, IconCube, IconLayers } from "./cyber/Icons";
+import { IconArrow, IconCube } from "./cyber/Icons";
 
 /** Complete service copy in native disclosures: readable without JavaScript or WebGL. */
 export default function ServiceDetails() {
@@ -13,7 +13,7 @@ export default function ServiceDetails() {
       className="cyber-index"
       labelledBy="formula-index-heading"
     >
-      <CyberTitle id="formula-index-heading">Every formula, in full.</CyberTitle>
+      <CyberTitle id="formula-index-heading">What’s in each service?</CyberTitle>
       <p className="cyber-body">{servicesIntro.indexCue}</p>
       <div className="cyber-rows">
         {bottles.map((b, idx) => (
@@ -35,7 +35,6 @@ export default function ServiceDetails() {
                 <SpecList
                   items={[
                     { icon: <IconCube />, label: servicesIntro.inside, value: b.whatsInside.join(", ") },
-                    { icon: <IconLayers />, label: "Formula", value: b.tagline },
                   ]}
                 />
                 <a href={b.cta.href} className="cyber-btn is-small">

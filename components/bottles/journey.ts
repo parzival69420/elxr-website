@@ -1,6 +1,6 @@
 /** Scroll position through the bottle scenes, written by ScrollTrigger and read every frame.
  *  `g` counts scenes: bottle i is centred on screen when g = i + 0.5. */
-export const bottleJourney = { g: -0.5 };
+export const bottleJourney = { g: -0.5, tilt: 0 };
 
 /** Scroll length of each bottle scene, in viewport heights. */
 export const SCENE_LENGTH = 1.15;

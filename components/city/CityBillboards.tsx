@@ -1,5 +1,6 @@
 "use client";
 
+import { drawMark } from "@/lib/drawMark";
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -57,7 +58,8 @@ function makeLettering(text: string, aspect: number, style: number) {
     (width * 0.9) / (longest * 0.62),
   );
   ctx.font = `900 ${fontSize}px Satoshi, Arial, sans-serif`;
-  lines.forEach((line, i) =>
+  if(text==="ELXR") drawMark(ctx,width/2,height*.53,Math.min(width*.84,height*2.2),palette[2]);
+  else lines.forEach((line, i) =>
     ctx.fillText(
       line,
       width / 2,

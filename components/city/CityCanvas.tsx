@@ -49,7 +49,7 @@ const ease = (value: number) => THREE.MathUtils.smootherstep(value, 0, 1);
 /** Longest step the intro takes in one frame. A one-off hitch (a GC pause, a late texture)
  *  then slows the shot for a moment instead of making the camera jump, while any device
  *  rendering at 15 fps or better still plays the intro in real time. */
-const MAX_STEP = 1 / 15;
+const MAX_STEP = 0.25;
 
 /** Steps the intro sequence once per rendered frame, before anything reads it. */
 function IntroClock() {

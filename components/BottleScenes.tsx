@@ -77,6 +77,7 @@ export default function BottleScenes() {
     update();
     mobile.addEventListener("change", update);
     reduced.addEventListener("change", update);
+    if ("glUnavailable" in document.documentElement.dataset) setFailed(true);
     const observer = new IntersectionObserver(
       ([entry]) => {
         setInView(entry.isIntersecting);
@@ -125,7 +126,7 @@ export default function BottleScenes() {
       view.style.setProperty("--accent", bottleColors[current]);
       scenes.forEach((scene, i) => {
         let e = g - i - 0.5;
-        if (reduced) e = Math.abs(e) < 0.5 ? 0 : 2;
+        if (reduced) e = i === current ? 0 : 2;
         const shown = 1 - smoothstep(Math.abs(e), 0.2, 0.45);
         scene.style.opacity = String(shown);
         scene.style.setProperty("--e", e.toFixed(3));
@@ -133,7 +134,7 @@ export default function BottleScenes() {
       });
       ghosts.forEach((ghost, i) => {
         let e = g - i - 0.5;
-        if (reduced) e = Math.abs(e) < 0.5 ? 0 : 2;
+        if (reduced) e = i === current ? 0 : 2;
         ghost.style.opacity = String(1 - smoothstep(Math.abs(e), 0.25, 0.5));
         ghost.style.setProperty("--e", e.toFixed(3));
       });
@@ -160,8 +161,10 @@ export default function BottleScenes() {
       scrollToTarget(document.getElementById("formula-index"));
       return;
     }
+    // Match the actual sticky track, including mobile browser chrome.
     const top = el.getBoundingClientRect().top + window.scrollY - window.innerHeight;
-    scrollToTarget(top + scrollFromScene(index + 0.5) * window.innerHeight, {
+    const unit = (el.offsetHeight + window.innerHeight) / (SCENE_COUNT * SCENE_LENGTH + 1);
+    scrollToTarget(top + scrollFromScene(index + 0.5) * unit, {
       immediate: settings.reduced,
     });
   };
@@ -175,10 +178,23 @@ export default function BottleScenes() {
       >
         <div
           ref={stage}
+          onPointerMove={(e)=>{
+            if(!settings.reduced)bottleJourney.tilt=(e.clientX/window.innerWidth-.5)*.54;
+          }}
+          onPointerLeave={()=>{bottleJourney.tilt=0;}}
+          onPointerCancel={()=>{bottleJourney.tilt=0;}}
+          onPointerUp={()=>{bottleJourney.tilt=0;}}
           className={`menu-stage ${ready && !failed ? "is-ready" : ""}`}
           style={{ "--accent": bottleColors[0] } as CSSProperties}
         >
           <div className="menu-panels" aria-hidden="true" />
+          <div className="lens-dial" aria-hidden="true" />
+          <label className="jump-formula">All services ↓
+            <select aria-label="Jump to a service" value={active} onChange={e=>goTo(Number(e.currentTarget.value))}>
+              <option value={SCENE_COUNT}>View full service list</option>
+              {bottles.map((b,i)=><option key={b.id} value={i}>{b.name}</option>)}
+            </select>
+          </label>
           <header className="menu-heading">
             <h2 id="menu-heading">{servicesIntro.heading}</h2>
             <p>{servicesIntro.subline}</p>
@@ -192,6 +208,9 @@ export default function BottleScenes() {
           </div>
           <span className="theme-ring menu-ring" aria-hidden="true" />
           <span className="menu-floor" aria-hidden="true" />
+          {inView && (!ready || failed) && (
+            <img className="bottle-still" src={`/glass/bottle${active}.png`} alt="" />
+          )}
           <div className="menu-canvas">
             {mounted && !failed && (
               <SceneBoundary onFailure={onFailure}>

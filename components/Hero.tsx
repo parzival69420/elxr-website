@@ -18,6 +18,7 @@ import {
   signalCityReady,
 } from "@/lib/city";
 import { prefetchCityModels } from "@/lib/cityModels";
+import GlassWordmark from "./GlassWordmark";
 import ManhattanMap from "./city/ManhattanMap";
 
 // Load code and cached models concurrently. The page stays interactive.
@@ -128,7 +129,7 @@ export default function Hero() {
     reduced.addEventListener("change", update);
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("webgl2");
-    if (!context) onFailure();
+    if (!context) { document.documentElement.dataset.glUnavailable=""; onFailure(); }
     else context.getExtension("WEBGL_lose_context")?.loseContext();
     return () => {
       mobile.removeEventListener("change", update);
@@ -137,10 +138,11 @@ export default function Hero() {
   }, [onFailure]);
 
   useEffect(() => {
-    if (ready) return;
-    const timeout = setTimeout(onFailure, 30000);
+    // A stalled renderer must never gate the headline or contact actions.
+    if (!inView || revealed || !available) return;
+    const timeout = setTimeout(onFailure, 12400);
     return () => clearTimeout(timeout);
-  }, [ready, onFailure]);
+  }, [revealed, available, inView, onFailure]);
 
   useEffect(() => {
     if (!section.current) return;
@@ -165,7 +167,7 @@ export default function Hero() {
 
       >
         <div className="city-map-fallback">
-          {(!revealed || !available) && <ManhattanMap />}
+          {(!revealed && available) && <ManhattanMap />}
         </div>
         {settings && available && (
           <div className={`city-live-scene ${ready ? "is-visible" : ""}`}>
@@ -181,34 +183,15 @@ export default function Hero() {
             </SceneBoundary>
           </div>
         )}
-        {!available && (
-          <p className="city-webgl-note">
-            The 3D city needs WebGL. Everything else on this page works
-            without it.
-          </p>
-        )}
-        <h1 className="sr-only">
-          {hero.headline} {hero.subline}
-        </h1>
         <div className="city-vignette" aria-hidden="true" />
-
-        <div className="city-skyline-copy">
-          <h2>
-            {hero.headlineLead}
-            <br />
-            <em>{hero.headlineEmphasis}</em>
-          </h2>
-          <p className="city-subline">{hero.subline}</p>
-          <div className="hero-ctas">
-            <a
-              href={hero.primaryCta.href}
-              className="btn-primary"
-            >
-              {hero.primaryCta.label}
-            </a>
+        <div className="elxr-reveal">
+          <GlassWordmark active={revealed && inView && !reduced} />
+          <h1><span className="sr-only">ELXR. </span>{hero.headline}</h1>
+          <div className="reveal-actions">
+            <a href={hero.primaryCta.href}>{hero.primaryCta.label}</a>
+            <a href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
           </div>
         </div>
-
         <div className="city-footer-bar">
           <button
             className="city-scroll-button"

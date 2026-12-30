@@ -15,7 +15,25 @@ import { setLenis } from "@/lib/smoothScroll";
  */
 export default function SmoothScroll() {
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const showDetail = (hash: string) => {
+      if (!hash.startsWith("#detail-")) return;
+      const row = document.getElementById(hash.slice(1));
+      if (row instanceof HTMLDetailsElement) row.open = true;
+    };
+    const expandFromLink = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element)?.closest<HTMLAnchorElement>('a[href^="#detail-"]');
+      if (link) showDetail(link.hash);
+    };
+    const expandOnHash = () => showDetail(window.location.hash);
+    expandOnHash();
+    window.addEventListener("hashchange", expandOnHash);
+    document.addEventListener("click", expandFromLink);
+    const cleanup = () => {
+      window.removeEventListener("hashchange", expandOnHash);
+      document.removeEventListener("click", expandFromLink);
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return cleanup;
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({
       lerp: 0.085,
@@ -44,6 +62,14 @@ export default function SmoothScroll() {
     };
     document.addEventListener("click", onClick);
     // Depth between sections: each oversized ghost word drifts slower than the page.
+    const reflect=(event:PointerEvent)=>{
+      const panel=(event.target as Element)?.closest?.<HTMLElement>(".bento-card,.work-vial");
+      if(!panel)return;
+      const box=panel.getBoundingClientRect();
+      panel.style.setProperty("--px",event.clientX-box.left+"px");
+      panel.style.setProperty("--py",event.clientY-box.top+"px");
+    };
+    document.addEventListener("pointermove",reflect,{passive:true});
     const drift = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".theme-split > .ghost-word").forEach((word) => {
         gsap.fromTo(
@@ -64,6 +90,8 @@ export default function SmoothScroll() {
       });
     });
     return () => {
+      document.removeEventListener("pointermove",reflect);
+      cleanup();
       drift.revert();
       document.removeEventListener("click", onClick);
       gsap.ticker.remove(tick);
