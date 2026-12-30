@@ -1,3 +1,4 @@
+import FounderExperience from "./FounderExperience";
 import { about, contact } from "@/lib/content";
 import CyberSection, { CyberTitle } from "./cyber/CyberSection";
 import FounderBadge from "./FounderBadge";
@@ -25,6 +26,7 @@ export default function About() {
           </div>
         </div>
       </div>
+      <FounderExperience />
     </CyberSection>
   );
 }

@@ -1445,3 +1445,20 @@ section.cyber-work.work-section {
 .city-viewport.scene-fallback .city-skyline-copy h2,
 .city-viewport.scene-fallback .city-skyline-copy h2 em {animation:none}
 .city-webgl-note {color:#c8c5d3;opacity:1}
+
+/* Agency credits live exclusively inside the founder biography. */
+.founder-experience { margin-top:clamp(54px,7vw,104px); padding-top:42px; border-top:1px dashed var(--dotted); max-width:1160px; }
+.founder-experience h3 { font-size:clamp(28px,3vw,44px); line-height:1.1; letter-spacing:-.035em; color:var(--cream); }
+.founder-experience .cyber-body { max-width:72ch; margin:14px 0 0; color:#c7c7cf; }
+.founder-experience h4 { font:600 14px/1.4 var(--tech); letter-spacing:.1em; text-transform:uppercase; margin-top:34px; color:#ffb640; }
+.founder-marks { display:flex; flex-wrap:wrap; justify-content:center; gap:1px; margin:16px 0 0; padding:0; list-style:none; overflow:hidden; border-radius:6px; background:#d9d6cf; }
+.founder-marks li { flex:1 0 calc(20% - 1px); min-width:min(142px,48%); height:104px; background:white; display:grid; place-items:center; }
+.founder-marks .on-dark { background:#17171c; }
+.founder-marks img { display:block; width:min(74%,144px); height:54px; object-fit:contain; }
+@media(max-width:760px){
+  .founder-marks li {height:82px;flex-basis:calc(33.33% - 1px)}
+  .founder-marks img {height:44px}
+}
+.founder-marks li:has(span) { grid-auto-flow:column; grid-template-columns:36px auto; justify-content:center; gap:7px; color:#191a23; font:600 15px Satoshi,sans-serif; }
+.founder-marks li:has(span) img { width:36px; height:36px; }
+@media(max-width:380px){.founder-marks li:has(span){grid-template-columns:28px auto; font-size:13px; gap:4px}.founder-marks li:has(span) img{width:28px;height:28px}}
