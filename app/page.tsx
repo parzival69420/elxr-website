@@ -1,6 +1,7 @@
 export const metadata = { alternates: { canonical: "/" } };
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
+import FounderExperience from "@/components/FounderExperience";
 import Hero from "@/components/Hero";
 import Thesis from "@/components/Thesis";
 import Strips from "@/components/Strips";
@@ -31,6 +32,7 @@ export default function Home() {
       <SmoothScroll />
       <Nav />
       <Hero />
+      <FounderExperience />
       <Thesis />
       <Strips />
       <BottleScenes />

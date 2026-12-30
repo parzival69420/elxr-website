@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
 const campaigns = [
@@ -24,33 +27,34 @@ const pitches = [
   ["mo.png", "Moj"],
 ];
 
-function Marks({ items, label }: { items: string[][]; label: string }) {
-  return (
-    <ul className="founder-marks" aria-label={label}>
-      {items.map(([file, brand]) => (
-        <li key={file} className={file === "lak.png" ? "on-dark" : undefined}>
-          <Image src={`/experience/${file}`} alt={brand} width={144} height={54}
-            loading="lazy" unoptimized />
-          {(file === "sc.png" || file === "mo.png") && <span aria-hidden="true">{brand}</span>}
-        </li>
-      ))}
-    </ul>
-  );
-}
+const brands = [...campaigns, ...pitches];
 
 export default function FounderExperience() {
+  const [paused, setPaused] = useState(false);
   return (
-    <section className="founder-experience" aria-labelledby="agency-history">
-      <h3 id="agency-history">Pranav’s agency experience</h3>
-      <p className="cyber-body">
-        Before founding ELXR, I worked alongside creative teams at Schbang and Dentsu Creative.
-        These credits reflect my contributions to shared agency work. These brands were not ELXR clients.
-      </p>
-      <h4>Campaigns and creative work</h4>
-      <Marks items={campaigns} label="Pranav’s agency team credits" />
-      <h4>New business at Schbang</h4>
-      <p className="cyber-body">I also contributed to the agency’s efforts to win these accounts.</p>
-      <Marks items={pitches} label="Pranav’s agency new business credits" />
+    <section className="brand-ribbon" id="founder-brands" aria-labelledby="brand-caption">
+      <h2 id="brand-caption">Brands our founder worked on at Schbang &amp; Dentsu Creative</h2>
+      <div className="brand-window">
+        <div className="brand-track" style={{ animationPlayState: paused ? "paused" : "running" }}>
+          {[0, 1].map((copy) => (
+            <ul key={copy} aria-hidden={copy === 1}>
+              {brands.map(([file, brand], i) => (
+                <li key={file}>
+                  <Image src={`/experience/${file}`} width={144} height={54}
+                    alt={copy ? "" : i < campaigns.length ? brand : brand + " (new business pitch)"}
+                    loading="eager" fetchPriority="low" unoptimized />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+      <button type="button" aria-label={paused ? "Play logos" : "Pause logos"}
+        onClick={() => setPaused(!paused)}>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d={paused ? "M4 2v12l10-6Z" : "M3 2h3v12H3zM10 2h3v12h-3z"} />
+        </svg>
+      </button>
     </section>
   );
 }

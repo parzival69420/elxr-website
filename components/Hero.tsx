@@ -213,7 +213,7 @@ export default function Hero() {
           <button
             className="city-scroll-button"
             onClick={() =>
-              scrollToTarget(document.getElementById("thesis"), { immediate: reduced })
+              scrollToTarget(document.getElementById("founder-brands"), { immediate: reduced })
             }
           >
             <span>{hero.nextCue}</span>
