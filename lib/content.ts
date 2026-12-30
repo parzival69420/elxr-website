@@ -426,8 +426,8 @@ export const contact = {
       problem: "What's not growing?",
       email: "Email",
     },
-    submit: "Open email draft",
-    success: "Send the draft in your email app to complete your request. If it didn't open, email us directly.",
+    submit: "Send inquiry",
+    success: "Inquiry received. Any requested call time still needs confirmation by email.",
     error: "We couldn’t confirm receipt. Please try again or email us directly.",
   },
 };

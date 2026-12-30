@@ -8,7 +8,7 @@ import { IconArrow, IconCalendar, IconMail, IconPin } from "./cyber/Icons";
 
 export default function Contact() {
   const [status, setStatus] = useState<
-    "idle" | "sending" | "draft" | "error"
+    "idle" | "sending" | "saved" | "error"
   >("idle");
 
   const [today, setToday] = useState("");
@@ -16,16 +16,18 @@ export default function Contact() {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("sending");
+    const form = e.currentTarget;
     try {
-      const data = new FormData(e.currentTarget);
-      const date = data.get("date");
-      const time = data.get("time");
-      const slot = date ? "Requested call: " + date + " " + (time || "flexible") + " Eastern" : "";
-      const body = encodeURIComponent(
-        `Name: ${data.get("name")}\nBrand: ${data.get("brand")}\nEmail: ${data.get("email")}\n\n${slot}\nProject:\n${data.get("problem")}`,
-      );
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(date ? "ELXR call request" : "ELXR project inquiry")}&body=${body}`;
-      setStatus("draft");
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok || !(await response.json()).saved) throw new Error();
+      form.reset();
+      (form.elements.namedItem("date") as HTMLInputElement).required = false;
+      setStatus("saved");
     } catch {
       setStatus("error");
     }
@@ -70,6 +72,7 @@ export default function Contact() {
           />
         </div>
         <form method="post" id="book" style={{scrollMarginTop:100}} onChange={()=>setStatus("idle")} onSubmit={onSubmit} className="cyber-form">
+          <input type="hidden" name="website" defaultValue="" />
           <p>Want a call? Suggest a time in New York. We’ll confirm by email.</p>
           <div className="cyber-form-row">
             {field("date", "Preferred date (optional)", {type:"date", min:today, onFocus:updateDate})}
@@ -96,7 +99,7 @@ export default function Contact() {
             </a>
           </div>
           <p role="status" aria-live="polite" className="cyber-status">
-            {status === "draft" && <span className="is-ok">{contact.form.success}</span>}
+            {status === "saved" && <span className="is-ok">{contact.form.success}</span>}
             {status === "error" && <span className="is-error">{contact.form.error}</span>}
           </p>
         </form>
