@@ -224,7 +224,7 @@ export const about = {
   founder: {
     name: 'Pranav Prakash',
     role: "Founder",
-    initials: "NP",
+    initials: "PP",
     photo: null as string | null,
     coordinates: "40.71°N",
     based: ["New York", "New Jersey"],
