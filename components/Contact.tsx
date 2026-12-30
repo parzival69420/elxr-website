@@ -36,7 +36,7 @@ export default function Contact() {
   const field = (name: string, label: string, props: Record<string, unknown> = {}) => (
     <label className="cyber-field">
       <span>{label}</span>
-      <input name={name} {...props} />
+      <input maxLength={254} name={name} {...props} />
     </label>
   );
 
@@ -90,9 +90,10 @@ export default function Contact() {
             <textarea name="problem" maxLength={700} rows={4} required />
           </label>
           {field("email", contact.form.fields.email, { type: "email", required: true, autoComplete: "email" })}
+          <small>We’ll use your details to respond to your inquiry. Please leave out sensitive information.</small>
           <div className="cyber-actions">
             <button type="submit" disabled={status === "sending"} className="cyber-btn">
-              {contact.form.submit} <IconArrow />
+              {status === "sending" ? "Sending…" : contact.form.submit} <IconArrow />
             </button>
             <a href={`mailto:${contact.email}`} className="cyber-link">
               Or email us

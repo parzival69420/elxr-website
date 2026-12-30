@@ -165,7 +165,7 @@ export default function Hero() {
 
       >
         <div className="city-map-fallback">
-          <ManhattanMap />
+          {(!revealed || !available) && <ManhattanMap />}
         </div>
         {settings && available && (
           <div className={`city-live-scene ${ready ? "is-visible" : ""}`}>

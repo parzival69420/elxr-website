@@ -26,7 +26,9 @@ export default function ManhattanMap() {
     const draw = () => {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio, 2);
+      if (!width || !height) return;
+      const dpr = Math.min(window.devicePixelRatio, 1.5);
+      if (canvas.width === Math.floor(width*dpr) && canvas.height === Math.floor(height*dpr)) return;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       context.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -1,3 +1,4 @@
+export const metadata = { alternates: { canonical: "/" } };
 import Nav from "@/components/Nav";
 import SmoothScroll from "@/components/SmoothScroll";
 import Hero from "@/components/Hero";

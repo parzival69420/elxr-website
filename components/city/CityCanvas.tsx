@@ -175,7 +175,7 @@ export default function CityCanvas({
   // Quality steps down (never back up, so it can't oscillate) when the device can't hold the
   // frame rate: 2 = full (Retina resolution, 4x MSAA, contact shadows); 1 = no contact
   // shadows, 1.5x; 0 = 1x without MSAA. Phones start at 1: their screens are already dense.
-  const [quality, setQuality] = useState(mobile ? 1 : 2);
+  const [quality, setQuality] = useState(() => mobile || window.matchMedia("(pointer: coarse)").matches ? 1 : 2);
   const [monitoring, setMonitoring] = useState(false);
   const [shown, setShown] = useState(false);
   const ready = useCallback(() => {
@@ -183,7 +183,8 @@ export default function CityCanvas({
     onReady();
   }, [onReady]);
   const introDone = useCallback(() => setMonitoring(true), []);
-  const maxDpr = quality === 2 ? 2 : quality === 1 ? 1.5 : 1;
+  // Bound render-target memory on Retina displays without changing camera framing.
+  const maxDpr = quality === 2 ? 1.75 : quality === 1 ? 1.5 : 1;
   const msaa = quality === 0 ? 0 : 4;
   return (
     <Canvas
@@ -191,7 +192,7 @@ export default function CityCanvas({
       camera={{ fov: 48, near: 0.1, far: 650, position: [0, 110, 0.1] }}
       dpr={[1, maxDpr]}
       gl={{
-        antialias: true,
+        antialias: false, // SceneComposer already multisamples the rendered scene.
         alpha: false,
         powerPreference: "high-performance",
         toneMapping: THREE.ACESFilmicToneMapping,

@@ -89,7 +89,7 @@ export default function Nav() {
           aria-label="ELXR Creative home"
           onClick={() => setOpen(false)}
         >
-          ELXR<span>CREATIVE</span>
+          <img src="/elxr.svg" width="366" height="100" alt="" /><span>CREATIVE</span>
         </a>
         <ul className="nav-links" onMouseLeave={() => setHovered(null)}>
           {global.navLinks.map((link, index) => (

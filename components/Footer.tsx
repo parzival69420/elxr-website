@@ -45,7 +45,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="footer-wordmark" aria-hidden="true">
-        ELXR
+        <img src="/elxr.svg" width="366" height="100" alt="" loading="lazy" />
       </p>
       <div className="footer-legal">
         <span>{f.legal}</span>
