@@ -8,22 +8,24 @@ import { IconArrow, IconCalendar, IconMail, IconPin } from "./cyber/Icons";
 
 export default function Contact() {
   const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
+    "idle" | "sending" | "draft" | "error"
   >("idle");
 
+  const [today, setToday] = useState("");
+  const updateDate = () => setToday(new Intl.DateTimeFormat("sv-SE", {timeZone:"America/New_York"}).format(new Date()));
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("sending");
     try {
-      // [NAV: point this at a real endpoint (Formspree / Resend / API route)
-      //  when the domain and inbox exist. Until then the form falls back to
-      //  a mailto: draft so no enquiry is silently dropped.]
       const data = new FormData(e.currentTarget);
+      const date = data.get("date");
+      const time = data.get("time");
+      const slot = date ? "Requested call: " + date + " " + (time || "flexible") + " Eastern" : "";
       const body = encodeURIComponent(
-        `Name: ${data.get("name")}\nBrand: ${data.get("brand")}\nEmail: ${data.get("email")}\n\nWhat's not growing:\n${data.get("problem")}`,
+        `Name: ${data.get("name")}\nBrand: ${data.get("brand")}\nEmail: ${data.get("email")}\n\n${slot}\nProject:\n${data.get("problem")}`,
       );
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent("New enquiry — ELXR site")}&body=${body}`;
-      setStatus("success");
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(date ? "ELXR call request" : "ELXR project inquiry")}&body=${body}`;
+      setStatus("draft");
     } catch {
       setStatus("error");
     }
@@ -44,7 +46,7 @@ export default function Contact() {
       className="cyber-contact"
       labelledBy="contact-title"
     >
-      <span id="book" aria-hidden="true" />
+
       <div className="cyber-contact-grid">
         <div>
           <CyberTitle id="contact-title" size="lg">
@@ -67,14 +69,22 @@ export default function Contact() {
             ]}
           />
         </div>
-        <form onSubmit={onSubmit} className="cyber-form">
+        <form method="post" id="book" style={{scrollMarginTop:100}} onChange={()=>setStatus("idle")} onSubmit={onSubmit} className="cyber-form">
+          <p>Want a call? Suggest a time in New York. We’ll confirm by email.</p>
+          <div className="cyber-form-row">
+            {field("date", "Preferred date (optional)", {type:"date", min:today, onFocus:updateDate})}
+            {field("time", "Time (Eastern)", {type:"time", onChange:(e: React.ChangeEvent<HTMLInputElement>)=>{
+              const date = e.target.form?.elements.namedItem("date") as HTMLInputElement;
+              date.required = !!e.target.value;
+            }})}
+          </div>
           <div className="cyber-form-row">
             {field("name", contact.form.fields.name, { required: true, autoComplete: "name" })}
             {field("brand", contact.form.fields.brand)}
           </div>
           <label className="cyber-field">
             <span>{contact.form.fields.problem}</span>
-            <textarea name="problem" rows={4} required />
+            <textarea name="problem" maxLength={700} rows={4} required />
           </label>
           {field("email", contact.form.fields.email, { type: "email", required: true, autoComplete: "email" })}
           <div className="cyber-actions">
@@ -86,7 +96,7 @@ export default function Contact() {
             </a>
           </div>
           <p role="status" aria-live="polite" className="cyber-status">
-            {status === "success" && <span className="is-ok">{contact.form.success}</span>}
+            {status === "draft" && <span className="is-ok">{contact.form.success}</span>}
             {status === "error" && <span className="is-error">{contact.form.error}</span>}
           </p>
         </form>

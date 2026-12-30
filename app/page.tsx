@@ -17,9 +17,9 @@ export default function Home() {
   return (
     <main>
       {/* The hero city's models start downloading with the page, not after the 3D code loads.
-          The loading screen collects the bytes and hands them to three's cache (lib/cityModels). */}
+          The browser passes those bytes to the model cache (lib/cityModels). */}
       <script dangerouslySetInnerHTML={{ __html: cityModelsInlineScript }} />
-      {/* Set before first paint: the page opens on the bare map (Hero clears the flag once the city has risen),
+      {/* Set before first paint: the flag defers background bottle warmup (Hero clears the flag once the city has risen),
           and `js` lets the bottle scenes pin; without it they stay stacked, readable panels. */}
       <script
         dangerouslySetInnerHTML={{

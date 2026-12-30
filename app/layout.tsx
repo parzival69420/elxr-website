@@ -3,7 +3,7 @@ import { meta } from "@/lib/content";
 import "./globals.css";
 import "./theme.css";
 import "./cyber.css";
-import "./blueprint.css";
+
 
 export const metadata: Metadata = {
   title: meta.title,
@@ -30,6 +30,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head><link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body>{children}</body>
     </html>
   );

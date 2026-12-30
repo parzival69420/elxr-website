@@ -40,9 +40,6 @@ export default function Footer() {
             <li>
               <a href={f.instagram.href}>{f.instagram.label}</a>
             </li>
-            <li>
-              <a href={f.linkedin.href}>{f.linkedin.label}</a>
-            </li>
           </ul>
           <p className="footer-line">{f.line}</p>
         </div>

@@ -3,8 +3,6 @@
  * Edit this file to change any text on the site. No rebuild logic lives here.
  *
  * [NAV] placeholders still open (section 14 of the content doc):
- *  - calendar link         → using "#book" placeholder
- *  - IG handle / LinkedIn  → placeholders in footer
  *  - revenue figure        → using $3M+ (the one attached to "measurable"); swap to $5.5M here if preferred
  */
 
@@ -35,13 +33,12 @@ export const global = {
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
-  navCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
+  navCta: { label: "Request a call", href: "#book" },
   footer: {
     tagline: "Brewed in New York.",
     email: "pranav@elxrnetwork.com",
     line: "New York & New Jersey. Working everywhere.",
-    instagram: { label: "Instagram", href: "https://instagram.com/" }, // [NAV: IG handle]
-    linkedin: { label: "LinkedIn", href: "https://linkedin.com/" }, // [NAV: LinkedIn URL]
+    instagram: { label: "Instagram", href: "https://www.instagram.com/madebyelxr/" },
     legal: "© 2026 ELXR Creative. All rights reserved.",
   },
 };
@@ -71,7 +68,7 @@ export const hero = {
     caption:
       "Ideas, content, launches and media for brands that can't outspend anyone. Engineered to earn attention, not rent it.",
   },
-  primaryCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
+  primaryCta: { label: "Request a call", href: "#book" },
   secondaryCta: { label: "See the work", href: "#work" },
   nextCue: "What we do",
 };
@@ -129,7 +126,7 @@ export const servicesIntro = {
 export const bottles: Bottle[] = [
   {
     id: "attention-engineering",
-    name: "Attention Engineering",
+    name: "Creative Strategy & Campaigns",
     tagline: "Fame, without the media bill.",
     liquidColor: "#7038E0",
     oneLiner:
@@ -155,7 +152,7 @@ export const bottles: Bottle[] = [
   },
   {
     id: "content-engine",
-    name: "Content Engine",
+    name: "Social Media & Content Production",
     tagline: "Always on. Never off-brand.",
     liquidColor: "#B43FD6",
     oneLiner:
@@ -183,7 +180,7 @@ export const bottles: Bottle[] = [
   },
   {
     id: "launch-moments",
-    name: "Launch & Moments",
+    name: "Product Launches & Events",
     tagline: "Own the night. And the morning feed.",
     liquidColor: "#F3DFA2",
     oneLiner:
@@ -209,7 +206,7 @@ export const bottles: Bottle[] = [
   },
   {
     id: "paid-amplification",
-    name: "Paid Amplification",
+    name: "Paid Social & Google Ads",
     tagline: "Every dollar, working overtime.",
     liquidColor: "#E8C766",
     oneLiner:
@@ -236,7 +233,7 @@ export const bottles: Bottle[] = [
   },
   {
     id: "ai-visibility",
-    name: "AI Visibility",
+    name: "AI Search & Brand Discoverability",
     tagline: "Be the answer, not the search result.",
     liquidColor: "#A78BFA",
     oneLiner:
@@ -259,7 +256,7 @@ export const bottles: Bottle[] = [
   },
   {
     id: "brand-identity",
-    name: "Brand & Identity",
+    name: "Branding & Web Design",
     tagline: "Look like the brand you're about to become.",
     liquidColor: "#4C1D95",
     oneLiner:
@@ -419,9 +416,9 @@ export const contact = {
   eyebrow: "LAST CALL",
   heading: "Thirsty?", // [NAV: recommended option]
   body: "Tell us what's not growing. We'll tell you what we'd pour, and show you the receipts on the call.",
-  primaryCta: { label: "Book a call", href: "#book" }, // [NAV: calendar link]
+  primaryCta: { label: "Request a call", href: "#book" },
   email: "pranav@elxrnetwork.com",
-  line: "Based in New York & New Jersey. Working everywhere.",
+  line: "New York & New Jersey. Working everywhere.",
   form: {
     fields: {
       name: "Name",
@@ -429,9 +426,9 @@ export const contact = {
       problem: "What's not growing?",
       email: "Email",
     },
-    submit: "Pour it out",
-    success: "Received. We'll be in touch within one business day.",
-    error: "Spilled something. Try again.",
+    submit: "Open email draft",
+    success: "Send the draft in your email app to complete your request. If it didn't open, email us directly.",
+    error: "We couldn’t confirm receipt. Please try again or email us directly.",
   },
 };
 

@@ -4,7 +4,6 @@ import "@/lib/rafFallback";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import {
   Component,
-  type CSSProperties,
   type ReactNode,
   useCallback,
   useEffect,
@@ -15,16 +14,13 @@ import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { hero } from "@/lib/content";
 import {
-  BLUEPRINT_DRAWN_EVENT,
   cityJourney,
   signalCityReady,
 } from "@/lib/city";
 import { prefetchCityModels } from "@/lib/cityModels";
 import ManhattanMap from "./city/ManhattanMap";
-import BlueprintLoader from "./BlueprintLoader";
 
-// The scene mounts only once its models are downloaded and sitting in three's cache, so the
-// build after the loading screen never waits on the network.
+// Load code and cached models concurrently. The page stays interactive.
 const CityCanvas = dynamic(
   () =>
     Promise.all([import("./city/CityCanvas"), prefetchCityModels()]).then(([module, buffers]) => {
@@ -58,16 +54,9 @@ export default function Hero() {
   } | null>(null);
   const [available, setAvailable] = useState(true);
   const [ready, setReady] = useState(false);
-  const [stage, setStage] = useState(0);
+
   const [inView, setInView] = useState(true);
   const [revealed, setRevealed] = useState(false);
-  // The 3D build waits for the 2D blueprint sheet to finish drawing, then takes over from it.
-  const [drawn, setDrawn] = useState(false);
-  useEffect(() => {
-    const onDrawn = () => setDrawn(true);
-    window.addEventListener(BLUEPRINT_DRAWN_EVENT, onDrawn, { once: true });
-    return () => window.removeEventListener(BLUEPRINT_DRAWN_EVENT, onDrawn);
-  }, []);
   const reduced = settings?.reduced ?? false;
   const onReady = useCallback(() => setReady(true), []);
   const onFailure = useCallback(() => {
@@ -81,16 +70,14 @@ export default function Hero() {
     cityJourney.progress = p;
     const view = viewport.current;
     if (!view) return;
-    view.style.setProperty("--skyline-opacity", String(Math.min(1, Math.max(0, (p - 0.59) / 0.2))));
+
     view.dataset.stage = p > 0.66 ? "skyline" : p > 0.12 ? "descent" : "map";
-    setStage(p > 0.66 ? 2 : p > 0.12 ? 1 : 0);
+
   }, []);
 
-  // The blueprint sheet is the loading screen. Once it has drawn and the scene is ready, the
-  // 3D wireframe extrudes out of the plan and is printed into the city, the camera flies to
-  // the skyline, and only then does the page chrome arrive.
+  // Start the original 3D timeline as soon as the renderer is ready.
   useEffect(() => {
-    if (!ready || !drawn) return;
+    if (!ready) return;
     const finish = () => {
       cityJourney.reveal = 1;
       setJourney(1);
@@ -125,7 +112,7 @@ export default function Hero() {
       cityJourney.intro = null;
       timeline.kill();
     };
-  }, [ready, drawn, available, reduced, setJourney]);
+  }, [ready, available, reduced, setJourney]);
   useEffect(() => {
     if (revealed) delete document.documentElement.dataset.cityLoading;
   }, [revealed]);
@@ -151,7 +138,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (ready) return;
-    const timeout = setTimeout(onFailure, 12000);
+    const timeout = setTimeout(onFailure, 30000);
     return () => clearTimeout(timeout);
   }, [ready, onFailure]);
 
@@ -175,7 +162,7 @@ export default function Hero() {
         ref={viewport}
         className={`city-viewport ${ready ? "is-ready" : ""} ${!available ? "scene-fallback" : ""} ${revealed ? "is-revealed" : ""}`}
         data-stage="map"
-        style={{ "--skyline-opacity": 0 } as CSSProperties}
+
       >
         <div className="city-map-fallback">
           <ManhattanMap />
@@ -186,8 +173,8 @@ export default function Hero() {
               <CityCanvas
                 mobile={settings.mobile}
                 reduced={reduced}
-                // Keep rendering until the intro has landed: it is stepped by the render loop.
-                active={inView || !revealed}
+                // Pause the flight off screen and resume on return.
+                active={inView || !ready}
                 onReady={onReady}
                 onFailure={onFailure}
               />
@@ -205,7 +192,7 @@ export default function Hero() {
         </h1>
         <div className="city-vignette" aria-hidden="true" />
 
-        <div className="city-skyline-copy" aria-hidden={stage !== 2}>
+        <div className="city-skyline-copy">
           <h2>
             {hero.headlineLead}
             <br />
@@ -216,13 +203,11 @@ export default function Hero() {
             <a
               href={hero.primaryCta.href}
               className="btn-primary"
-              tabIndex={stage === 2 ? 0 : -1}
             >
               {hero.primaryCta.label}
             </a>
           </div>
         </div>
-
 
         <div className="city-footer-bar">
           <button
@@ -237,7 +222,7 @@ export default function Hero() {
             </span>
           </button>
         </div>
-        <BlueprintLoader />
+
       </div>
     </section>
   );
