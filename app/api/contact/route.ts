@@ -1,3 +1,4 @@
+import { notifyOwner } from "@/lib/inquiryAlert";
 import { put } from "@vercel/blob";
 
 const recent = new Map<string,number>();
@@ -28,6 +29,7 @@ export async function POST(req: Request) {
     await put("inquiries/"+received.replace(/:/g,"-")+".json",
       JSON.stringify({received,...fields,timezone:"America/New_York"},null,2),
       {access:"private",addRandomSuffix:true,contentType:"application/json"});
+    await notifyOwner(received);
     return Response.json({saved:true});
   } catch {
     recent.delete(ip);
