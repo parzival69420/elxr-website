@@ -73,7 +73,7 @@ export default function Contact() {
         </div>
         <form method="post" id="book" style={{scrollMarginTop:100}} onChange={()=>setStatus("idle")} onSubmit={onSubmit} className="cyber-form">
           <input type="hidden" name="website" defaultValue="" />
-          <p>Want a call? Suggest a time in New York. We’ll confirm by email.</p>
+          <p>Can’t find a slot? Suggest another time in New York. We’ll confirm by email.</p>
           <div className="cyber-form-row">
             {field("date", "Preferred date (optional)", {type:"date", min:today, onFocus:updateDate})}
             {field("time", "Time (Eastern)", {type:"time", onChange:(e: React.ChangeEvent<HTMLInputElement>)=>{

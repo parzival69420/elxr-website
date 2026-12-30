@@ -33,7 +33,7 @@ export const global = {
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],
-  navCta: { label: "Request a call", href: "#book" },
+  navCta: { label: "Book a call", href: "https://cal.com/elxrnetwork/15min" },
   footer: {
     tagline: "Brewed in New York.",
     email: "pranav@elxrnetwork.com",
@@ -68,7 +68,7 @@ export const hero = {
     caption:
       "Ideas, content, launches and media for brands that can't outspend anyone. Engineered to earn attention, not rent it.",
   },
-  primaryCta: { label: "Request a call", href: "#book" },
+  primaryCta: { label: "Book a call", href: "https://cal.com/elxrnetwork/15min" },
   secondaryCta: { label: "See the work", href: "#work" },
   nextCue: "What we do",
 };
@@ -416,7 +416,7 @@ export const contact = {
   eyebrow: "LAST CALL",
   heading: "Thirsty?", // [NAV: recommended option]
   body: "Tell us what's not growing. We'll tell you what we'd pour, and show you the receipts on the call.",
-  primaryCta: { label: "Request a call", href: "#book" },
+  primaryCta: { label: "Book a call", href: "https://cal.com/elxrnetwork/15min" },
   email: "pranav@elxrnetwork.com",
   line: "New York & New Jersey. Working everywhere.",
   form: {
