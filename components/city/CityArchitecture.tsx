@@ -35,9 +35,9 @@ export function CityEnvironment() {
     let disposed = false;
     const previous = scene.environment;
     let target: THREE.WebGLRenderTarget | undefined;
-    // The reflections are a finishing touch (the stylized shading dominates), so this 1.6 MB
+    // The reflections are a finishing touch (the stylized shading dominates), so this 400 KB
     // download waits until the city is up rather than competing with the models it needs.
-    const load = () => new RGBELoader().load("/textures/rooftop-night-1k.hdr", (texture) => {
+    const load = () => new RGBELoader().load("/textures/rooftop-night-512.hdr", (texture) => {
       if (disposed) { texture.dispose(); return; }
       const pmrem = new THREE.PMREMGenerator(gl);
       target = pmrem.fromEquirectangular(texture);

@@ -209,7 +209,7 @@ export default function BottleScenes() {
           <span className="theme-ring menu-ring" aria-hidden="true" />
           <span className="menu-floor" aria-hidden="true" />
           {inView && (!ready || failed) && (
-            <img className="bottle-still" src={`/glass/bottle${active}.png`} alt="" />
+            <img className="bottle-still" src={`/glass/bottle${active}.webp`} alt="" />
           )}
           <div className="menu-canvas">
             {mounted && !failed && (

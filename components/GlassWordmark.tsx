@@ -140,7 +140,7 @@ export default function GlassWordmark({active,stacked=false}:{active:boolean;sta
   },[active,loaded]);
   return <div className="glass-mark" aria-hidden="true">
     <canvas ref={canvas}/>
-    {(stacked || finish!==undefined) && <img ref={image} src={stacked?"/work/stack.webp":`/glass/Wordmark${finish}.png`} alt="" onLoad={()=>setLoaded(true)} />}
+    {(stacked || finish!==undefined) && <img ref={image} src={stacked?"/work/stack.webp":`/glass/Wordmark${finish}.webp`} alt="" onLoad={()=>setLoaded(true)} />}
     {!stacked && !loaded && <img alt="" src="/elxr.svg"/>}
   </div>;
 }

@@ -7,7 +7,7 @@
   background:linear-gradient(110deg,#090a1aec,#141028e8);
   backdrop-filter:blur(19px);border-bottom:1px solid #9aabfe33;
 }
-.city-viewport.scene-fallback .city-map-fallback {background:url(/glass/skyline.jpg) center/cover}
+.city-viewport.scene-fallback .city-map-fallback {background:url(/glass/skyline.webp) center/cover}
 .city-viewport.is-revealed .city-footer-bar {transition-delay:1.45s}
 .elxr-reveal {
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
